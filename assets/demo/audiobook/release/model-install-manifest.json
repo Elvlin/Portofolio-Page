@@ -1,0 +1,52 @@
+[
+    {
+        "cacheFolder":  "models--KittenML--kitten-tts-mini-0.8",
+        "repoId":  "KittenML/kitten-tts-mini-0.8",
+        "installed":  true
+    },
+    {
+        "cacheFolder":  "models--onnx-community--chatterbox-ONNX",
+        "repoId":  "onnx-community/chatterbox-ONNX",
+        "installed":  true
+    },
+    {
+        "cacheFolder":  "models--Qwen--Qwen3-TTS-12Hz-0.6B-Base",
+        "repoId":  "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+        "installed":  true
+    },
+    {
+        "cacheFolder":  "models--Qwen--Qwen3-TTS-12Hz-1.7B-Base",
+        "repoId":  "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "installed":  true
+    },
+    {
+        "cacheFolder":  "models--Qwen--Qwen3-TTS-12Hz-1.7B-CustomVoice",
+        "repoId":  "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+        "installed":  true
+    },
+    {
+        "cacheFolder":  "models--Qwen--Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+        "repoId":  "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+        "installed":  true
+    },
+    {
+        "cacheFolder":  "models--Qwen--Qwen3-TTS-Tokenizer-12Hz",
+        "repoId":  "Qwen/Qwen3-TTS-Tokenizer-12Hz",
+        "installed":  true
+    },
+    {
+        "cacheFolder":  "models--ResembleAI--chatterbox",
+        "repoId":  "ResembleAI/chatterbox",
+        "installed":  true
+    },
+    {
+        "cacheFolder":  "models--xkos--Qwen3-TTS-12Hz-1.7B-ONNX",
+        "repoId":  "xkos/Qwen3-TTS-12Hz-1.7B-ONNX",
+        "installed":  true
+    },
+    {
+        "cacheFolder":  "models--zukky--Qwen3-TTS-ONNX-DLL",
+        "repoId":  "zukky/Qwen3-TTS-ONNX-DLL",
+        "installed":  true
+    }
+]

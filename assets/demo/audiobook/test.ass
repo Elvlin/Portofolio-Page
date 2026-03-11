@@ -1,0 +1,31 @@
+﻿[Script Info]
+ScriptType: v4.00+
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: Default,Segoe UI,42,&H00FFFFFF,&H000000FF,&H00111111,&H50000000,0,0,0,0,100,100,0,0,1,2,0,2,50,50,40,1
+
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:00.00,0:00:00.89,Default,,0,0,0,,Here,
+Dialogue: 0,0:00:00.89,0:00:02.97,Default,,0,0,0,,unlike online play,
+Dialogue: 0,0:00:02.97,0:00:09.22,Default,,0,0,0,,a so-called random discard usually meant the opponent picked one card at
+Dialogue: 0,0:00:09.22,0:00:12.08,Default,,0,0,0,,random while it stayed face-down.
+Dialogue: 0,0:00:12.08,0:00:18.06,Default,,0,0,0,,"You think there is no way I still have a second 'Delinquent Duo' in
+Dialogue: 0,0:00:18.06,0:00:18.50,Default,,0,0,0,,hand,
+Dialogue: 0,0:00:18.50,0:00:20.67,Default,,0,0,0,,right?"
+Dialogue: 0,0:00:20.67,0:00:28.05,Default,,0,0,0,,Daichi Misawa sent the chosen card to the Graveyard and smiled with
+Dialogue: 0,0:00:28.05,0:00:29.26,Default,,0,0,0,,confidence.
+Dialogue: 0,0:00:29.26,0:00:32.32,Default,,0,0,0,,"Your guess is correct.
+Dialogue: 0,0:00:32.32,0:00:38.54,Default,,0,0,0,,But the countermeasures I prepared for you go far beyond this.
+Dialogue: 0,0:00:38.54,0:00:40.58,Default,,0,0,0,,For 'Delinquent Duo',
+Dialogue: 0,0:00:40.58,0:00:44.40,Default,,0,0,0,,the second discarded card is my choice,
+Dialogue: 0,0:00:44.40,0:00:48.15,Default,,0,0,0,,and I choose this one."
+Dialogue: 0,0:00:48.15,0:00:54.49,Default,,0,0,0,,He revealed a Spell Card and placed it into the Graveyard.
+Dialogue: 0,0:00:54.49,0:00:56.70,Default,,0,0,0,,"I discard 'Broww,
+Dialogue: 0,0:00:56.70,0:01:01.20,Default,,0,0,0,,Huntsman of Dark World' from my hand.
+Dialogue: 0,0:01:01.20,0:01:06.81,Default,,0,0,0,,When this card is discarded by an opponent's card effect,
+Dialogue: 0,0:01:06.81,0:01:10.12,Default,,0,0,0,,I draw two cards from my Deck!
+Dialogue: 0,0:01:10.12,0:01:11.81,Default,,0,0,0,,(ANIME EFFECT)"

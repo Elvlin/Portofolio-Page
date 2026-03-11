@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DeskCS Hub Lite</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <div id="app-toast" class="app-toast hidden" role="status" aria-live="polite"></div>
+    <!-- Setup Wizard (first run) -->
+    <div id="wizard" class="screen hidden">
+      <header class="wizard-header">
+        <h1>DeskCS Hub Lite</h1>
+        <p class="subtitle">Setup</p>
+      </header>
+      <div class="wizard-body">
+        <aside class="wizard-steps">
+          <ol>
+            <li id="step-ind-1" class="step-item"><span class="step-num">1</span> OpenAI Access</li>
+            <li id="step-ind-2" class="step-item"><span class="step-num">2</span> Connect Store</li>
+            <li id="step-ind-3" class="step-item"><span class="step-num">3</span> Connect Channels</li>
+            <li id="step-ind-4" class="step-item"><span class="step-num">4</span> Import Knowledge</li>
+            <li id="step-ind-5" class="step-item"><span class="step-num">5</span> Finish</li>
+          </ol>
+        </aside>
+        <main class="wizard-main">
+          <div id="step-1" class="step-panel">
+            <h2>Setup Your OpenAI Key</h2>
+            <p>Enter your OpenAI API key. <strong>This app auto-selects the best model</strong> for chat and embeddings.</p>
+            <div class="form-group">
+              <label for="openai-key">API Key</label>
+              <div class="input-with-paste">
+                <input type="password" id="openai-key" placeholder="sk-..." autocomplete="off">
+                <button type="button" id="paste-openai-key" class="btn btn-small">Paste</button>
+              </div>
+            </div>
+            <div id="step1-test-result" class="test-result hidden"></div>
+            <div id="step1-troubleshoot" class="troubleshoot-panel hidden">
+              <button type="button" class="troubleshoot-toggle" aria-expanded="false">Troubleshoot</button>
+              <div class="troubleshoot-content"><ul><li>Check the key is from platform.openai.com and has no extra spaces.</li><li>Ensure your account has API access and billing is set up if required.</li><li>Try creating a new key and paste it again.</li></ul></div>
+            </div>
+            <div class="wizard-actions">
+              <button type="button" id="test-openai" class="btn btn-secondary">Test Key</button>
+              <button type="button" id="next-1" class="btn btn-primary" disabled>Next</button>
+            </div>
+          </div>
+          <div id="step-2" class="step-panel hidden">
+            <h2>Store Link + Shopee (optional)</h2>
+            <div class="form-group">
+              <label for="store-link">Store front link (required)</label>
+              <div class="input-with-paste">
+                <input type="url" id="store-link" placeholder="https://shopee.co.id/your-store">
+                <button type="button" id="store-link-preview" class="btn btn-small" title="Open in browser">Open in browser</button>
+                <button type="button" id="store-link-embed-preview" class="btn btn-small" title="Preview in app">Preview</button>
+              </div>
+            </div>
+            <label class="checkbox-label"><input type="checkbox" id="shopee-enable"> Connect Shopee API (optional)</label>
+            <div id="shopee-fields" class="collapse">
+              <div class="form-group"><label for="shopee-partner-id">Partner ID</label><input type="text" id="shopee-partner-id"></div>
+              <div class="form-group"><label for="shopee-partner-key">Partner Key</label><input type="password" id="shopee-partner-key"></div>
+              <div class="form-group"><label for="shopee-shop-id">Shop ID</label><input type="text" id="shopee-shop-id"></div>
+              <div class="form-group"><label for="shopee-access-token">Access token (from Shopee auth)</label><input type="password" id="shopee-access-token" placeholder="Optional for test"></div>
+              <button type="button" id="test-shopee" class="btn btn-small">Test Shopee</button>
+              <div id="step2-shopee-result" class="test-result small hidden"></div>
+            </div>
+            <div id="step2-test-result" class="test-result hidden"></div>
+            <div id="step2-troubleshoot" class="troubleshoot-panel hidden">
+              <button type="button" class="troubleshoot-toggle" aria-expanded="false">Troubleshoot</button>
+              <div class="troubleshoot-content"><ul><li>Use the full URL including https:// (e.g. https://shopee.co.id/your-store).</li><li>If Shopee is enabled, ensure Partner ID, Key, and Shop ID are correct.</li></ul></div>
+            </div>
+            <div class="wizard-actions">
+              <button type="button" id="test-store" class="btn btn-secondary">Test Store</button>
+              <button type="button" id="next-2" class="btn btn-primary" disabled>Next</button>
+            </div>
+          </div>
+          <div id="step-3" class="step-panel hidden">
+            <h2>Connect Channels</h2>
+            <p class="step-hint">Use the <strong>panel on the right</strong> for step-by-step guides to get your Telegram bot token and WhatsApp Cloud API credentials (Phone Number ID, Access token).</p>
+            <div class="channel-card">
+              <h3>Telegram</h3>
+              <div class="form-group"><label for="telegram-token">Bot token</label><input type="password" id="telegram-token" placeholder="Bot token"></div>
+              <label class="checkbox-label"><input type="checkbox" id="telegram-use-polling" checked> Use polling (getUpdates; no public URL needed)</label>
+              <div class="wizard-actions" style="margin-top:8px;">
+                <button type="button" id="test-telegram" class="btn btn-secondary">Test Telegram</button>
+                <button type="button" id="telegram-detect-chat" class="btn btn-small">Detect Chat</button>
+              </div>
+              <p id="telegram-chat-id-result" class="muted small hidden" style="margin-top:6px;"></p>
+              <div id="step3a-test-result" class="test-result small hidden"></div>
+              <div id="step3a-troubleshoot" class="troubleshoot-panel small hidden">
+                <button type="button" class="troubleshoot-toggle" aria-expanded="false">Troubleshoot</button>
+                <div class="troubleshoot-content"><ul><li>Get the token from @BotFather (send /newbot). Copy the whole token with no spaces.</li></ul></div>
+              </div>
+            </div>
+            <div class="channel-card">
+              <h3>WhatsApp Business</h3>
+              <div class="form-group"><label for="wa-phone-id">Phone Number ID</label><input type="text" id="wa-phone-id" placeholder="From Meta API Setup"></div>
+              <div class="form-group"><label for="wa-waba-id">WABA ID (WhatsApp Business Account ID)</label><input type="text" id="wa-waba-id" placeholder="From Meta WhatsApp Manager"></div>
+              <div class="form-group"><label for="wa-token">Access token</label><input type="password" id="wa-token" placeholder="From Meta API Setup"></div>
+              <div class="form-group">
+                <label for="wa-verify-token">Verify token (for webhook)</label>
+                <div class="input-with-paste">
+                  <input type="text" id="wa-verify-token" placeholder="Paste in Meta Dashboard Webhook" readonly>
+                  <button type="button" id="wa-generate-verify" class="btn btn-small">Generate</button>
+                </div>
+                <span class="field-hint">Copy this into Meta Dashboard → WhatsApp → Configuration → Webhook “Verify token”.</span>
+              </div>
+              <button type="button" id="test-whatsapp" class="btn btn-secondary">Test WhatsApp</button>
+              <div id="step3b-test-result" class="test-result small hidden"></div>
+              <div id="step3b-troubleshoot" class="troubleshoot-panel small hidden">
+                <button type="button" class="troubleshoot-toggle" aria-expanded="false">Troubleshoot</button>
+                <div class="troubleshoot-content"><ul><li>Use the token from Meta Developer Console → WhatsApp → API Setup. Check Phone Number ID and WABA ID.</li></ul></div>
+              </div>
+            </div>
+            <div class="wizard-actions">
+              <button type="button" id="next-3" class="btn btn-primary">Next</button>
+            </div>
+          </div>
+          <div id="step-4" class="step-panel hidden">
+            <h2>Import Knowledge (optional)</h2>
+            <p>Add documents for product Q&A or skip and use store link only.</p>
+            <div class="drop-zone" id="drop-zone">
+              <p>Drag and drop files here, or click to browse.</p>
+              <input type="file" id="knowledge-files" multiple hidden>
+            </div>
+            <div class="wizard-actions">
+              <button type="button" id="skip-knowledge" class="btn btn-secondary">Skip for now</button>
+              <button type="button" id="next-4" class="btn btn-primary">Next</button>
+            </div>
+          </div>
+          <div id="step-5" class="step-panel hidden">
+            <h2>Finish</h2>
+            <p id="go-to-app-hint" class="step-hint hidden">Complete Step 1 (test OpenAI), Step 2 (store link), and at least one channel in Step 3 to continue.</p>
+            <ul id="summary-list" class="summary-list"></ul>
+            <div class="wizard-actions">
+              <button type="button" id="go-to-app" class="btn btn-primary">Go to App</button>
+            </div>
+          </div>
+        </main>
+        <aside class="wizard-tutorial">
+          <div id="tutorial-1" class="tutorial-card">
+            <h3>How to</h3>
+            <ul>
+              <li>Go to platform.openai.com and sign in.</li>
+              <li>Create an API key under API keys.</li>
+              <li>Paste the key above; never share it.</li>
+              <li>Usage is billed by tokens.</li>
+            </ul>
+            <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">Open API keys</a>
+          </div>
+          <div id="tutorial-2" class="tutorial-card hidden">
+            <h3>Store link</h3>
+            <p>Use your shop front URL for your country, e.g. <code>shopee.co.id</code>, <code>shopee.com.my</code>, <code>shopee.sg</code>, <code>shopee.co.th</code>, <code>shopee.vn</code>, <code>shopee.ph</code>, <code>shopee.tw</code>.</p>
+            <h3 style="margin-top:1rem;">How to get Shopee API (any country)</h3>
+            <p>Shopee’s API works the same way in all supported countries; only signup and rules differ by region.</p>
+            <p class="tutorial-note"><strong>Not everyone can become a Partner.</strong> Eligibility (e.g. seller tier, verification, business type) is set by Shopee per country. If you can’t access the Partner program, you can still use this app with just your store link (no live stock/price from API).</p>
+            <ul>
+              <li>Go to <strong>Shopee Open Platform</strong> (open.shopee.com) and sign in with your seller account for your country.</li>
+              <li>Check whether Partner registration is open in your region and if you meet the requirements (Help Center for your country, e.g. help.shopee.sg, help.shopee.com.my).</li>
+              <li>If eligible: register as a Partner, create an <strong>application</strong>, then get <strong>Partner ID</strong> and <strong>Partner Key</strong> from the app details.</li>
+              <li><strong>Shop ID</strong> is your seller shop ID (from your store URL or Seller Centre).</li>
+              <li>Enable the APIs you need (e.g. product list, item stock). Same API set across markets.</li>
+            </ul>
+            <p class="tutorial-note">Use the same Partner ID, Key, and Shop ID in this app regardless of country; the backend uses the same integration.</p>
+            <a href="https://open.shopee.com/documents?module=63&type=2&id=53" target="_blank" rel="noopener">Shopee Open Platform docs</a>
+          </div>
+          <div id="tutorial-3" class="tutorial-card hidden">
+            <h3>Telegram – get your bot token</h3>
+            <ul>
+              <li>Open Telegram and search for <strong>@BotFather</strong>.</li>
+              <li>Send <code>/newbot</code> and follow the prompts (name and username for your bot).</li>
+              <li>BotFather will reply with a token like <code>123456789:ABCdefGHI...</code>. That is your <strong>Bot token</strong>.</li>
+              <li>Paste it in the Telegram field above. Never share this token.</li>
+              <li>Optional: send <code>/start</code> to your bot in a chat, then use “Detect Chat” to fetch the latest chat ID for testing.</li>
+            </ul>
+            <a href="https://core.telegram.org/bots#6-botfather" target="_blank" rel="noopener">Telegram BotFather docs</a>
+            <h3 style="margin-top:1rem;">WhatsApp Business – Cloud API</h3>
+            <ul>
+              <li>You need a <strong>Meta Business Account</strong> and a <strong>WhatsApp Business Account</strong> (or App).</li>
+              <li>Go to <strong>developers.facebook.com</strong> → Create App → Business type (or use existing).</li>
+              <li>Add the <strong>WhatsApp</strong> product to your app.</li>
+              <li>In WhatsApp → API Setup you’ll see <strong>Phone number ID</strong> and <strong>Access token</strong> (temporary; create a System User for a permanent token).</li>
+              <li><strong>WABA ID</strong> (WhatsApp Business Account ID) is in the same section or in Meta Business Suite → WhatsApp Manager.</li>
+              <li>For receiving messages, set a <strong>Webhook URL</strong> (your public URL + callback). This app can show you the Verify token to paste in Meta’s webhook form.</li>
+            </ul>
+            <a href="https://developers.facebook.com/docs/whatsapp/cloud-api/get-started" target="_blank" rel="noopener">WhatsApp Cloud API get started</a>
+          </div>
+          <div id="tutorial-4" class="tutorial-card hidden"><h3>Knowledge</h3><p>Supported: PDF, DOCX, TXT. Files are chunked and embedded for RAG answers.</p></div>
+          <div id="tutorial-5" class="tutorial-card hidden"><h3>Ready</h3><p>Click Go to App to open the main window.</p></div>
+        </aside>
+      </div>
+      <footer class="wizard-footer">
+        <button type="button" id="wizard-back" class="btn btn-secondary">Back</button>
+      </footer>
+    </div>
+
+    <!-- Main App (after setup) -->
+    <div id="mainapp" class="screen hidden">
+      <header class="main-header">
+        <span id="status-badge" class="status-badge paused">Paused</span>
+        <label class="toggle-label" title="Enable when store link and at least one channel are set; enable with link-only if no knowledge yet."><input type="checkbox" id="auto-reply" disabled> Auto Reply</label>
+        <span id="auto-reply-hint" class="header-hint hidden"></span>
+        <label class="toggle-label"><input type="checkbox" id="channel-wa"> WhatsApp</label>
+        <label class="toggle-label"><input type="checkbox" id="channel-tg"> Telegram</label>
+        <label class="toggle-label"><input type="checkbox" id="link-only-mode" title="No docs: bot only sends store link and asks for product link/name."> Link-only mode</label>
+      </header>
+      <div id="run-tests-panel" class="run-tests-panel hidden">
+        <div class="run-tests-inner">
+          <h3>Test everything</h3>
+          <p class="muted">One click runs all; fix any that fail.</p>
+          <button type="button" id="run-all-tests" class="btn btn-primary">Run all tests</button>
+          <ul class="run-tests-list">
+            <li><span class="test-label">OpenAI</span><input type="password" id="rt-openai-key" placeholder="API key"><button type="button" class="btn btn-small rt-test" data-test="openai">Test</button><span id="rt-result-openai" class="rt-result"></span></li>
+            <li><span class="test-label">Store link</span><input type="url" id="rt-store-link" placeholder="https://..."><button type="button" class="btn btn-small rt-test" data-test="store">Test</button><span id="rt-result-store" class="rt-result"></span></li>
+            <li><span class="test-label">Telegram</span><input type="password" id="rt-telegram-token" placeholder="Bot token"><button type="button" class="btn btn-small rt-test" data-test="telegram">Test</button><span id="rt-result-telegram" class="rt-result"></span></li>
+            <li><span class="test-label">WhatsApp</span><input type="text" id="rt-wa-phone" placeholder="Phone Number ID"><input type="password" id="rt-wa-token" placeholder="Access token"><button type="button" class="btn btn-small rt-test" data-test="whatsapp">Test</button><span id="rt-result-whatsapp" class="rt-result"></span></li>
+            <li><span class="test-label">Shopee</span><input type="text" id="rt-shopee-partner" placeholder="Partner ID"><input type="password" id="rt-shopee-key" placeholder="Partner Key"><input type="text" id="rt-shopee-shop" placeholder="Shop ID"><input type="password" id="rt-shopee-token" placeholder="Access token"><button type="button" class="btn btn-small rt-test" data-test="shopee">Test</button><span id="rt-result-shopee" class="rt-result"></span></li>
+          </ul>
+          <button type="button" id="run-tests-close" class="btn btn-secondary">Close</button>
+        </div>
+      </div>
+      <div class="main-body">
+        <nav class="main-sidebar">
+          <a href="#" data-tab="inbox" class="nav-item active">Inbox</a>
+          <a href="#" data-tab="knowledge" class="nav-item">Knowledge</a>
+          <a href="#" data-tab="reports" class="nav-item">Reports</a>
+          <a href="#" data-tab="settings" class="nav-item">Settings</a>
+        </nav>
+        <main class="main-content">
+          <div id="tab-inbox" class="tab-pane active">
+            <div class="inbox-layout">
+              <aside class="inbox-list">
+                <div class="filter-bar">
+                  <input type="search" id="inbox-search" placeholder="Search conversations">
+                  <button type="button" id="inbox-new-conversation" class="btn btn-small">New conversation</button>
+                  <span class="filter-tabs">
+                    <button type="button" class="filter-tab active" data-filter="all">All</button>
+                    <button type="button" class="filter-tab" data-filter="whatsapp">WhatsApp</button>
+                    <button type="button" class="filter-tab" data-filter="telegram">Telegram</button>
+                  </span>
+                </div>
+                <ul id="conversation-list" class="conversation-list"><li class="placeholder">Loading…</li></ul>
+              </aside>
+              <section class="inbox-thread">
+                <div id="thread-messages" class="thread-messages"><p class="placeholder">Select a conversation or wait for incoming messages.</p></div>
+              </section>
+              <aside class="inbox-panel">
+                <div class="panel-block">
+                  <h4>Live data (Shopee)</h4>
+                  <p class="muted" id="live-data-shopee">Not connected</p>
+                  <button type="button" id="live-data-refresh" class="btn btn-small">Refresh now</button>
+                </div>
+                <div class="panel-block">
+                  <h4>Suggested Reply</h4>
+                  <textarea id="suggested-reply" rows="3" placeholder="Draft reply..."></textarea>
+                  <p id="inbox-action-status" class="inline-status hidden"></p>
+                  <div class="btn-row">
+                    <button type="button" id="inbox-send-now" class="btn btn-small">Send now</button>
+                    <button type="button" id="inbox-edit-send" class="btn btn-small">Edit reply</button>
+                    <button type="button" id="inbox-save-knowledge" class="btn btn-small">Save to Knowledge</button>
+                  </div>
+                </div>
+                <div class="panel-block">
+                  <h4>Quick replies</h4>
+                  <ul id="quick-replies-list" class="quick-replies-list"></ul>
+                  <div class="btn-row">
+                    <input type="text" id="quick-reply-new" placeholder="New phrase..." class="quick-reply-input">
+                    <button type="button" id="quick-reply-add" class="btn btn-small">Add</button>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </div>
+          <div id="tab-knowledge" class="tab-pane">
+            <div id="first-time-knowledge-card" class="first-time-knowledge-card">
+              <h2>Upload product docs to improve answers</h2>
+              <p>Add PDF, DOCX, or TXT so the bot can answer from your product info. If you skip, the bot will only send the store link and ask for the product link or name.</p>
+              <div class="first-time-knowledge-actions">
+                <button type="button" id="knowledge-upload-btn" class="btn btn-primary">Upload files</button>
+                <button type="button" id="knowledge-skip-btn" class="btn btn-secondary">Skip, use store link fallback only</button>
+              </div>
+            </div>
+            <div id="knowledge-main" class="hidden">
+              <h2>Knowledge</h2>
+              <div class="knowledge-status-bar">
+                <span>Knowledge items: <strong id="knowledge-items">0</strong></span>
+                <span>Document chunks: <strong id="knowledge-chunks">0</strong></span>
+                <span>Last indexed: <strong id="knowledge-last-indexed">—</strong></span>
+                <span>Embeddings size: <strong id="knowledge-size-mb">0</strong> MB</span>
+                <button type="button" id="knowledge-rebuild" class="btn btn-small">Rebuild Index</button>
+              </div>
+              <div class="drop-zone small" id="knowledge-drop-zone"><p>Drag files or click to add documents.</p><input type="file" id="knowledge-file-input" multiple hidden></div>
+              <p id="knowledge-action-status" class="inline-status hidden"></p>
+              <h3>File list</h3>
+              <ul id="knowledge-file-list" class="knowledge-file-list"><li class="muted">No files. Add documents above.</li></ul>
+              <button type="button" id="knowledge-convert-btn" class="btn btn-primary">Convert to Memory</button>
+              <h3>Saved Answers</h3>
+              <ul id="knowledge-saved-answers" class="knowledge-saved-list"><li class="muted">None yet.</li></ul>
+              <h3>Search knowledge</h3>
+              <input type="search" id="knowledge-search" placeholder="Search by question or topic..." class="product-search">
+              <ul id="knowledge-search-results" class="knowledge-saved-list"></ul>
+            </div>
+          </div>
+          <div id="tab-reports" class="tab-pane">
+            <h2>Reports</h2>
+            <p class="muted">Daily report: top questions, product interest, knowledge gaps. Configure time and delivery in Settings.</p>
+            <div class="reports-sections">
+              <section class="report-block">
+                <h3>Daily questions</h3>
+                <p class="muted">Top questions (grouped); count per group; channel split.</p>
+                <ul id="report-daily-questions" class="report-list"></ul>
+              </section>
+              <section class="report-block">
+                <h3>Product interest</h3>
+                <p class="muted">Top products asked; stock check count.</p>
+                <ul id="report-product-interest" class="report-list"></ul>
+              </section>
+              <section class="report-block">
+                <h3>Knowledge gap</h3>
+                <p class="muted">Questions bot could not answer confidently.</p>
+                <ul id="report-knowledge-gap" class="report-list"></ul>
+              </section>
+              <section class="report-block">
+                <h3>Response time</h3>
+                <p class="muted">Average reply time; API latency.</p>
+                <p id="report-response-time" class="muted">—</p>
+              </section>
+            </div>
+            <div class="report-delivery">
+              <label class="checkbox-label"><input type="checkbox" id="report-send-daily"> Send daily report</label>
+              <span class="form-inline"><label for="report-time">Time</label><input type="time" id="report-time" value="00:00"></span>
+              <div class="form-group"><label for="report-telegram-chat-id">Send report to Telegram (chat ID)</label><input type="text" id="report-telegram-chat-id" placeholder="Optional – e.g. 123456789"></div>
+              <div class="form-group"><label for="report-whatsapp-number">Send report to WhatsApp (number)</label><input type="text" id="report-whatsapp-number" placeholder="Optional – e.g. 6281234567890"></div>
+              <div class="form-group"><label for="report-email">Send report to email</label><input type="email" id="report-email" placeholder="Optional – e.g. you@example.com"><small class="muted">Use Settings → Email to sign in with Gmail or Yahoo (no SMTP setup).</small></div>
+              <button type="button" id="preview-report-btn" class="btn btn-secondary">Preview report</button>
+            </div>
+            <section class="report-block report-preview-block">
+              <h3>Preview</h3>
+              <p id="report-preview-status" class="inline-status hidden"></p>
+              <pre id="report-preview-content" class="report-preview-content">Preview the report to review the customer-facing output.</pre>
+            </section>
+          </div>
+          <div id="tab-settings" class="tab-pane">
+            <h2>Settings</h2>
+            <p class="muted">Basic and Advanced. API keys, store link, prompts, data export. Resume setup from here.</p>
+            <div class="settings-sections">
+              <section>
+                <h3>Diagnostics</h3>
+                <p class="muted">Re-run service checks here when you need to verify credentials or connectivity.</p>
+                <button type="button" id="settings-run-tests" class="btn btn-small">Open Diagnostics</button>
+              </section>
+              <section>
+                <h3>Store link</h3>
+                <input type="url" id="settings-store-link" placeholder="https://...">
+              </section>
+              <section>
+                <h3>Basic</h3>
+                <div class="form-group"><label for="settings-fallback">Fallback on reply failure</label><input type="text" id="settings-fallback" placeholder="Sorry, please try again or check the store."></div>
+                <div class="form-group"><label for="settings-report-time">Daily report time</label><input type="time" id="settings-report-time" value="00:00"></div>
+              </section>
+              <section class="email-signin-section">
+                <h3>Email – send from Gmail or Yahoo</h3>
+                <p class="muted">No SMTP setup. Sign in with your account and the app can send the daily report (and future emails) from your address.</p>
+                <div class="form-group">
+                  <label>Send email via</label>
+                  <select id="email-provider">
+                    <option value="">—</option>
+                    <option value="gmail">Gmail</option>
+                    <option value="yahoo">Yahoo Mail</option>
+                  </select>
+                </div>
+                <div id="email-signin-fields" class="form-group collapse">
+                  <div class="form-group"><label for="email-address">Your email</label><input type="email" id="email-address" placeholder="you@gmail.com or you@yahoo.com" autocomplete="email"></div>
+                  <div class="form-group"><label for="email-app-password">App password</label><input type="password" id="email-app-password" placeholder="16-character app password" autocomplete="off"><small class="muted">Not your normal password. Create one in your account security.</small></div>
+                  <p class="muted small"><a id="email-help-link" href="https://support.google.com/accounts/answer/185833" target="_blank" rel="noopener">How to create a Gmail app password</a></p>
+                </div>
+              </section>
+              <section>
+                <h3>Advanced (prompts)</h3>
+                <label>Reply system prompt</label>
+                <textarea id="settings-prompt-reply" rows="4" placeholder="Reply prompt..."></textarea>
+                <label>Ingestion prompt</label>
+                <textarea id="settings-prompt-ingestion" rows="3" placeholder="Ingestion prompt..."></textarea>
+                <label>Learning prompt</label>
+                <textarea id="settings-prompt-learning" rows="2" placeholder="Learning prompt..."></textarea>
+                <button type="button" id="settings-reset-prompts" class="btn btn-secondary">Reset to defaults</button>
+              </section>
+              <section>
+                <h3>Data storage</h3>
+                <p class="muted">Data is stored in the backend data directory. Export a copy below.</p>
+                <button type="button" id="settings-export-data" class="btn btn-small">Export data</button>
+              </section>
+              <section>
+                <h3>Logs</h3>
+                <p class="muted">Last 200 backend events. Refresh to load.</p>
+                <button type="button" id="logs-refresh" class="btn btn-small">Refresh</button>
+                <button type="button" id="logs-export" class="btn btn-small">Export logs</button>
+                <pre id="settings-logs-content" class="settings-logs-pre">Click Refresh to load.</pre>
+              </section>
+              <section>
+                <h3>Setup</h3>
+                <p>Re-run the setup wizard to change API keys, store link, or channels.</p>
+                <button type="button" id="resume-wizard-btn" class="btn btn-secondary">Resume setup wizard</button>
+              </section>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

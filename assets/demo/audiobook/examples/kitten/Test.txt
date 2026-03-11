@@ -1,0 +1,9 @@
+Welcome to Elvlin Dev Portfolio.
+This is a simulated preview of Audiobook Creator.
+In this demo, the interface behaves like a real desktop application, including project setup, queue progress, generation logs, and output preview.
+The workflow you see is intentionally staged for presentation.
+No real model inference is running in this web demo version.
+You can explore how text selection, voice options, and export flow would look in production.
+This preview helps visitors understand the full user experience quickly.
+Thank you for checking the Audiobook Creator showcase.
+If you have any app to make, you can contact me.

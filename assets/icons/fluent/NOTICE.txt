@@ -1,0 +1,5 @@
+Microsoft Fluent UI System Icons
+Source: https://github.com/microsoft/fluentui-system-icons
+License: MIT
+
+This project includes selected SVG files copied from the Fluent UI System Icons set.

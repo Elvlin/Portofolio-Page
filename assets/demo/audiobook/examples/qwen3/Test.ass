@@ -1,0 +1,31 @@
+﻿[Script Info]
+ScriptType: v4.00+
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: Default,Segoe UI,42,&H00FFFFFF,&H000000FF,&H00111111,&H50000000,0,0,0,0,100,100,0,0,1,2,0,2,50,50,40,1
+
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:00.00,0:00:03.06,Default,,0,0,0,,Welcome, and thank you for trying this demo.
+Dialogue: 0,0:00:03.06,0:00:08.06,Default,,0,0,0,,This sample is not an exact final representation, but it is close enough
+Dialogue: 0,0:00:08.06,0:00:10.77,Default,,0,0,0,,to show the real power of the software.
+Dialogue: 0,0:00:10.77,0:00:14.94,Default,,0,0,0,,With this tool, you can turn text into rich audio with ease.
+Dialogue: 0,0:00:14.94,0:00:19.52,Default,,0,0,0,,Create audiobook-style narration, switch between multiple voices, build
+Dialogue: 0,0:00:19.52,0:00:23.33,Default,,0,0,0,,character dialogue, and generate voice content for YouTube,
+Dialogue: 0,0:00:23.33,0:00:25.78,Default,,0,0,0,,presentations, storytelling, and more.
+Dialogue: 0,0:00:25.78,0:00:28.23,Default,,0,0,0,,No need to record everything manually.
+Dialogue: 0,0:00:28.23,0:00:30.88,Default,,0,0,0,,No need to waste time on slow production.
+Dialogue: 0,0:00:30.88,0:00:32.43,Default,,0,0,0,,Just bring in your text,
+Dialogue: 0,0:00:32.43,0:00:35.52,Default,,0,0,0,,choose the voices you want, and start creating.
+Dialogue: 0,0:00:35.52,0:00:39.94,Default,,0,0,0,,This software is made for creators who want speed, flexibility, and
+Dialogue: 0,0:00:39.94,0:00:40.46,Default,,0,0,0,,control.
+Dialogue: 0,0:00:40.46,0:00:42.90,Default,,0,0,0,,Writers can turn chapters into audio.
+Dialogue: 0,0:00:42.90,0:00:45.47,Default,,0,0,0,,YouTubers can produce narration faster.
+Dialogue: 0,0:00:45.47,0:00:50.08,Default,,0,0,0,,Developers and publishers can create scalable voice content with ease.
+Dialogue: 0,0:00:50.08,0:00:52.67,Default,,0,0,0,,This is more than simple text-to-speech.
+Dialogue: 0,0:00:52.67,0:00:56.87,Default,,0,0,0,,It is a faster way to produce audio content that sounds engaging,
+Dialogue: 0,0:00:56.87,0:00:59.20,Default,,0,0,0,,useful, and ready for real projects.
+Dialogue: 0,0:00:59.20,0:01:02.30,Default,,0,0,0,,If you can write it, you can turn it into audio.

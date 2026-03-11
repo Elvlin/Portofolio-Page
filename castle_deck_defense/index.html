@@ -1,0 +1,10 @@
+<!--
+ Castle Deck Defense Game
+ This is a minimal playable implementation of the wave‑based defense game described
+ by the user. The game uses a simple canvas for rendering and modular
+ JavaScript files to organise the logic. The implementation focuses on core
+ mechanics: placing units on a grid, spawning enemies, basic pathfinding,
+ attacking, a card/deck system, a stamina‑based grab mechanic, and a simple
+ reward phase between waves. The code is structured to allow future
+ expansion, but remains concise and easy to follow.
+--><!DOCTYPE html><html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Castle Deck Defense</title><link rel="stylesheet" href="style.css" /></head><body><div id="ui"><div id="topBar"><div id="leftInfo"><span id="waveLabel">Wave: 0</span><span id="goldLabel">Gold: 0</span><span id="energyLabel">Energy: 0</span><span id="staminaLabel">Stamina: 100</span></div><div id="rightInfo"><button id="pauseBtn">Pause</button></div></div><div id="cardBar"></div></div><canvas id="gameCanvas"></canvas><!-- Reward overlay (hidden until end of wave) --><div id="rewardOverlay" class="hidden"><div id="rewardPanel"><h2>Choose your reward</h2><div id="rewardOptions"></div><button id="skipReward">Skip</button></div></div><!-- Main script: combined game logic --><script src="script.js"></script></body></html>
